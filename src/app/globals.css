@@ -22,6 +22,13 @@
   --color-danger-soft: var(--c-danger-soft);
   --color-warn: var(--c-warn);
   --color-warn-soft: var(--c-warn-soft);
+  /* 成就打卡表格子专用的荧光绿（对标参考图） */
+  --color-done: var(--c-done);
+  --color-done-soft: var(--c-done-soft);
+  --color-done-ink: var(--c-done-ink);
+  --color-done-soft-ink: var(--c-done-soft-ink);
+  --color-slot: var(--c-slot);
+  --color-slot-off: var(--c-slot-off);
 }
 
 /* 浅色（默认） */
@@ -43,6 +50,12 @@
   --c-danger-soft: #fff1f2;
   --c-warn: #b45309;
   --c-warn-soft: #fffbeb;
+  --c-done: #22c55e;
+  --c-done-soft: #86efac;
+  --c-done-ink: #ffffff;
+  --c-done-soft-ink: #14532d;
+  --c-slot: #ececea;
+  --c-slot-off: #f7f7f5;
 }
 
 /* 深色（对标设计稿 v3） */
@@ -65,6 +78,12 @@
   --c-danger-soft: rgba(255, 69, 58, 0.14);
   --c-warn: #ffd60a;
   --c-warn-soft: rgba(255, 214, 10, 0.14);
+  --c-done: #22c55e;
+  --c-done-soft: rgba(34, 197, 94, 0.42);
+  --c-done-ink: #04170b;
+  --c-done-soft-ink: #b9f6c7;
+  --c-slot: #2a2a2d;
+  --c-slot-off: #202023;
 }
 
 html,

@@ -22,11 +22,11 @@ const RANGE_OPTIONS: { key: AchievementRange; label: string }[] = [
 ];
 
 const CELL_CLASS: Record<AchievementCellLevel, string> = {
-  off: "bg-card ring-1 ring-inset ring-line",
-  none: "bg-ink/20",
-  partial: "bg-accent/35",
-  full: "bg-accent",
-  penalty: "bg-danger/55",
+  off: "bg-slot-off",
+  none: "bg-slot",
+  partial: "bg-done-soft text-done-soft-ink",
+  full: "bg-done text-done-ink",
+  penalty: "bg-danger/60 text-white",
 };
 
 const LEVEL_TEXT: Record<AchievementCellLevel, string> = {
@@ -199,7 +199,7 @@ export default function AchievementsPage() {
               名称
             </span>
             <div
-              className="grid min-w-0 flex-1 gap-1.5"
+              className="grid min-w-0 flex-1 gap-1"
               style={{
                 gridTemplateColumns: `repeat(${view.columns.length}, minmax(0, 1fr))`,
               }}
@@ -260,7 +260,7 @@ export default function AchievementsPage() {
                   </div>
 
                   <div
-                    className="grid min-w-0 flex-1 gap-1.5"
+                    className="grid min-w-0 flex-1 gap-1"
                     style={{
                       gridTemplateColumns: `repeat(${view.columns.length}, minmax(0, 1fr))`,
                     }}
@@ -272,15 +272,21 @@ export default function AchievementsPage() {
                           cell.hits > 0 ? `（${cell.hits} 次）` : ""
                         }`}
                         className={cn(
-                          "mx-auto w-full",
+                          "mx-auto grid w-full place-items-center text-[9px] font-bold leading-none tabular-nums",
                           view.range === "week"
-                            ? "aspect-square max-w-[26px] rounded-[7px]"
+                            ? "aspect-square max-w-[30px] rounded-[7px] text-[11px]"
                             : view.range === "month"
-                              ? "h-[14px] rounded-[4px]"
-                              : "h-[18px] max-w-[34px] rounded-[6px]",
+                              ? "h-[15px] rounded-[3px]"
+                              : "h-[20px] max-w-[34px] rounded-[5px]",
                           CELL_CLASS[cell.level],
                         )}
-                      />
+                      >
+                        {view.range === "week" && cell.hits > 0
+                          ? cell.hits > 99
+                            ? "99+"
+                            : cell.hits
+                          : null}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -290,26 +296,23 @@ export default function AchievementsPage() {
 
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-muted2">
             <span className="flex items-center gap-1">
-              <i aria-hidden className="h-2 w-2 rounded-[2px] bg-accent" />
+              <i aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-done" />
               达标
             </span>
             <span className="flex items-center gap-1">
-              <i aria-hidden className="h-2 w-2 rounded-[2px] bg-accent/35" />
+              <i aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-done-soft" />
               部分
             </span>
             <span className="flex items-center gap-1">
-              <i aria-hidden className="h-2 w-2 rounded-[2px] bg-ink/20" />
+              <i aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-slot" />
               未完成
             </span>
             <span className="flex items-center gap-1">
-              <i aria-hidden className="h-2 w-2 rounded-[2px] bg-danger/55" />
+              <i aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-danger/60" />
               扣分
             </span>
             <span className="flex items-center gap-1">
-              <i
-                aria-hidden
-                className="h-2 w-2 rounded-[2px] bg-card ring-1 ring-inset ring-line"
-              />
+              <i aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-slot-off" />
               非计划
             </span>
           </div>
